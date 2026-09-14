@@ -1,0 +1,50 @@
+//
+// Created by 21481 on 2026/7/14.
+//
+
+#include "AUTO_AIM_TASK.h"
+
+#include <string.h>
+
+#include <string.h>
+#include "cmsis_os.h"
+#include "AUTO_AIM_TASK.h"
+#include "IMU_DATA_GET.h"
+#include "usart.h"
+
+
+struct ReceivePacket up_2_down_auto_aim_rx_packet;//上位机发过来的
+uint8_t up_2_down_auto_aim_rx_buffer[sizeof(struct ReceivePacket) * 2];//上位机接收缓冲区
+struct SentPacket down_2_up_auto_aim_tx_packet;//下位机要发出去的
+uint8_t down_2_up_tx_buffer[sizeof(struct SentPacket)];//下位机发送缓冲区
+
+void AUTO_AIM_TASK()
+{
+    while (1)
+    {
+        sent_data_update();
+        osDelay(5);
+    }
+}
+
+
+//发送
+void sent_data_update()
+{
+
+
+    down_2_up_auto_aim_tx_packet.header = 0xff;//包头
+    down_2_up_auto_aim_tx_packet.mod = RED;//敌方颜色
+    down_2_up_auto_aim_tx_packet.roll = imu_data_from_board_BMI088_mahony.roll_degree_angle;
+    down_2_up_auto_aim_tx_packet.pitch = -imu_data_from_board_BMI088_mahony.pitch_degree_angle;
+    down_2_up_auto_aim_tx_packet.yaw = imu_data_from_board_BMI088_mahony.yaw_degree_angle;
+    down_2_up_auto_aim_tx_packet.editor = 0x0d;//包尾
+
+
+
+    memcpy(down_2_up_tx_buffer, &down_2_up_auto_aim_tx_packet, sizeof(down_2_up_auto_aim_tx_packet)); //拷贝到缓冲区
+
+    HAL_UART_Transmit_DMA(&huart7, down_2_up_tx_buffer, sizeof(down_2_up_auto_aim_tx_packet));
+
+}
+
