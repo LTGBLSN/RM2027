@@ -23,12 +23,12 @@ void DEBUG_UART_TASK()
         //     imu_data_from_board_BMI088_mahony.pitch_radian_vel,
         //     PITCH_6020_ID2_GIVEN_CURRENT);
 
-        usart1_printf("%f,%f,%f,%f,%d \r\n",
-            YAW_6020_ID1_GIVEN_ANGLE,
-            yaw_imu_preprocess,
-            YAW_6020_ID1_GIVEN_SPEED,
-            imu_data_from_board_BMI088_mahony.yaw_radian_vel,
-            YAW_6020_ID1_GIVEN_CURRENT);
+        usart1_printf("%d,%d,%d,%d,%d \r\n",
+            rcData.rc.ch[0],
+            rcData.rc.ch[1],
+            rcData.rc.ch[2],
+            rcData.rc.ch[3],
+            sbus_remoter.rc.ch[2]);
 
 
         osDelay(1);

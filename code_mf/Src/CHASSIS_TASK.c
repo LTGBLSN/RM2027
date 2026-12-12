@@ -110,7 +110,7 @@ void gimbal_to_chassis_speed_compute()
 
 void chassis_vround_compute()
 {
-    if (rcData.rc.s[0] == 1)
+    if (rcData.rc.s[1] == 2)
     {
         if (rcData.key.v & KEY_PRESSED_OFFSET_Q)
         {

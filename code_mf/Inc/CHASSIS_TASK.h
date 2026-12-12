@@ -43,7 +43,7 @@
 
 
 
-#define YAW_MID_ECD 7503
+#define YAW_MID_ECD 8191
 
 #define CHASSIS_MAX_VX_SPEED 2.0f //底盘最大移动速度，仅作为系数，未映射物理单位
 #define CHASSIS_MAX_VY_SPEED 2.0f //底盘最大移动速度，仅作为系数，未映射物理单位

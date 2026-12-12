@@ -38,7 +38,7 @@ void SHOOOT_STOP_CHECK()
 
 void shoot_speed_compute()
 {
-    if ((rcData.rc.ch[4] >300) || rcData.mouse.press_l == 1)
+    if ((rcData.rc.s[3] == 2) || rcData.mouse.press_l == 1)
     {
         SHOOT_2006_ID3_GIVEN_SPEED = SHOOT_TURN_ON_SPEED;
     }

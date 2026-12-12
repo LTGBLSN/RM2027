@@ -10,6 +10,7 @@
 #include "pid.h"
 #include "DJI_motors.h"
 #include "IMU_DATA_GET.h"
+#include "remote_control.h"
 
 
 pid_type_def yaw_6020_ID1_speed_pid;
@@ -48,14 +49,15 @@ void GIMBAL_TASK()
 
 void friction_wheel_speed_control()
 {
-    if (rcData.rc.s[1] == 2)
-    {
-        FRICTION_WHEEL_3510_ID1_GIVEN_SPEED = 0;
-        FRICTION_WHEEL_3510_ID2_GIVEN_SPEED = 0;
-    } else
+    if (rcData.rc.s[3] == 3 | rcData.rc.s[3] == 2)
     {
         FRICTION_WHEEL_3510_ID1_GIVEN_SPEED = (int16_t) -FRICTION_WHEEL_SHOOT_SPEED;
         FRICTION_WHEEL_3510_ID2_GIVEN_SPEED = (int16_t) FRICTION_WHEEL_SHOOT_SPEED;
+
+    } else
+    {
+        FRICTION_WHEEL_3510_ID1_GIVEN_SPEED = 0;
+        FRICTION_WHEEL_3510_ID2_GIVEN_SPEED = 0;
     }
 }
 
@@ -82,7 +84,7 @@ void motor_gimbal_angle_compute()
         rc_yaw_input_normalization(); //归一化yaw输入
     }
 
-    if (rcData.mouse.press_r == 1 || rcData.rc.s[1] == 1)
+    if (rcData.mouse.press_r == 1 || rcData.rc.s[2] == 2)
     {
         if (up_2_down_auto_aim_rx_packet.distance > 0.0f)
         {
@@ -92,10 +94,10 @@ void motor_gimbal_angle_compute()
 
     }
 
-    if (rcData.rc.s[0] == 2)
+    if (rcData.rc.s[0] == 1 | rcData.rc.s[0] == 0)
     {
         YAW_6020_ID1_GIVEN_ANGLE = imu_data_from_board_BMI088_mahony.yaw_degree_angle;
-        PITCH_6020_ID3_GIVEN_ANGLE = PITCH_ANGLE_MIN;
+        PITCH_6020_ID3_GIVEN_ANGLE = PITCH_ANGLE_MAX;
     }
 }
 
@@ -111,12 +113,12 @@ void mouse_pitch_input_normalization()
     // }
 
     // 统一限幅 (Clamp)
-    if (PITCH_GIVEN_ANGLE_COMPUTE > PITCH_ANGLE_MIN)
-    {
-        PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MIN;
-    } else if (PITCH_GIVEN_ANGLE_COMPUTE < PITCH_ANGLE_MAX)
+    if (PITCH_GIVEN_ANGLE_COMPUTE > PITCH_ANGLE_MAX)
     {
         PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MAX;
+    } else if (PITCH_GIVEN_ANGLE_COMPUTE < PITCH_ANGLE_MIN)
+    {
+        PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MIN;
     }
 
     PITCH_6020_ID3_GIVEN_ANGLE = PITCH_GIVEN_ANGLE_COMPUTE;
@@ -147,7 +149,12 @@ void mouse_yaw_input_normalization()
 void rc_pitch_input_normalization()
 {
     // 计算遥控器给出的目标值
-    float PITCH_GIVEN_ANGLE_COMPUTE = PITCH_6020_ID3_GIVEN_ANGLE + (PITCH_RC_IN_KP * (float) rcData.rc.ch[3]);
+    // float PITCH_GIVEN_ANGLE_COMPUTE = PITCH_6020_ID3_GIVEN_ANGLE + (PITCH_RC_IN_KP * (float) rcData.rc.ch[2]);
+    float PITCH_GIVEN_ANGLE_COMPUTE =
+        PITCH_ANGLE_MIN + (
+            ((-rcData.rc.ch[2]) + DBUS_CHANNEL_HALF_RANGE) / (DBUS_CHANNEL_HALF_RANGE * 2.0f)  *
+            (PITCH_ANGLE_MAX - PITCH_ANGLE_MIN)
+            );
 
 
     // // 如果开启自瞄且数据有效，覆盖目标值
@@ -158,12 +165,12 @@ void rc_pitch_input_normalization()
 
     // 统一限幅 (Clamp)
 
-    if (PITCH_GIVEN_ANGLE_COMPUTE > PITCH_ANGLE_MIN)
-    {
-        PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MIN;
-    } else if (PITCH_GIVEN_ANGLE_COMPUTE < PITCH_ANGLE_MAX)
+    if (PITCH_GIVEN_ANGLE_COMPUTE > PITCH_ANGLE_MAX)
     {
         PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MAX;
+    } else if (PITCH_GIVEN_ANGLE_COMPUTE < PITCH_ANGLE_MIN)
+    {
+        PITCH_GIVEN_ANGLE_COMPUTE = PITCH_ANGLE_MIN;
     }
 
     PITCH_6020_ID3_GIVEN_ANGLE = PITCH_GIVEN_ANGLE_COMPUTE;
@@ -172,7 +179,7 @@ void rc_pitch_input_normalization()
 
 void rc_yaw_input_normalization()
 {
-    float YAW_GIVEN_ANGLE_COMPUTE = YAW_6020_ID1_GIVEN_ANGLE + (YAW_RC_IN_KP * (float) rcData.rc.ch[2]);
+    float YAW_GIVEN_ANGLE_COMPUTE = YAW_6020_ID1_GIVEN_ANGLE + (YAW_RC_IN_KP * (float) rcData.rc.ch[3]);
 
     // if(rcData.rc.s[1] == 1 && auto_aim_rx_packet.distance != -1.0f && auto_aim_rx_packet.distance != 0.0f)
     // {
