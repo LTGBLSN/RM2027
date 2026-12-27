@@ -16,19 +16,17 @@ void DEBUG_UART_TASK()
 {
     while (1)
     {
-        // usart1_printf("%f,%f,%f,%f,%d \r\n",
-        //     PITCH_6020_ID3_GIVEN_ANGLE,
-        //     imu_data_from_board_BMI088_mahony.pitch_degree_angle,
-        //     PITCH_6020_ID2_GIVEN_SPEED,
-        //     imu_data_from_board_BMI088_mahony.pitch_radian_vel,
-        //     PITCH_6020_ID2_GIVEN_CURRENT);
+        usart1_printf("%d,%d,%f \r\n",
+            SHOOT_2006_ID3_GIVEN_CURRENT,rcData.rc.ch[4],SHOOT_2006_ID3_GIVEN_SPEED);
 
-        usart1_printf("%f,%f,%f,%f,%d \r\n",
-            YAW_6020_ID1_GIVEN_ANGLE,
-            yaw_imu_preprocess,
-            YAW_6020_ID1_GIVEN_SPEED,
-            imu_data_from_board_BMI088_mahony.yaw_radian_vel,
-            YAW_6020_ID1_GIVEN_CURRENT);
+
+
+        // usart1_printf("%f,%f,%f,%f,%d \r\n",
+        //     YAW_6020_ID1_GIVEN_ANGLE,
+        //     yaw_imu_preprocess,
+        //     YAW_6020_ID1_GIVEN_SPEED,
+        //     imu_data_from_board_BMI088_mahony.yaw_radian_vel,
+        //     YAW_6020_ID1_GIVEN_CURRENT);
 
 
         osDelay(1);

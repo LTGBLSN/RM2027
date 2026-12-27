@@ -108,6 +108,9 @@ int16_t COMPUTE_YAW_ECD_ERROR ;
 
 
 
+
+
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -180,6 +183,7 @@ int main(void)
 #endif
 
   HAL_UARTEx_ReceiveToIdle_DMA(&huart7, up_2_down_auto_aim_rx_buffer, sizeof(up_2_down_auto_aim_rx_buffer));
+  HAL_UARTEx_ReceiveToIdle_DMA(&huart10, navrx_buffer, sizeof(navrx_buffer));
 
   dm_motor_init();
 

@@ -9,6 +9,8 @@
 #include <string.h>
 #include "cmsis_os.h"
 #include "AUTO_AIM_TASK.h"
+
+#include "GET_RC_TASK.h"
 #include "IMU_DATA_GET.h"
 #include "usart.h"
 
@@ -18,18 +20,26 @@ uint8_t up_2_down_auto_aim_rx_buffer[sizeof(struct ReceivePacket) * 2];//ÉÏÎ»»ú½
 struct SentPacket down_2_up_auto_aim_tx_packet;//ÏÂÎ»»úÒª·¢³öÈ¥µÄ
 uint8_t down_2_up_tx_buffer[sizeof(struct SentPacket)];//ÏÂÎ»»ú·¢ËÍ»º³åÇø
 
+struct navrx navrx_packet;
+uint8_t navrx_buffer[sizeof(struct navrx) *2];//ÉÏÎ»»ú½ÓÊÕ»º³åÇø
+struct navtx navtx_packet;
+uint8_t navtx_buffer[sizeof(struct navtx)];//ÏÂÎ»»ú·¢ËÍ»º³åÇø
+
 void AUTO_AIM_TASK()
 {
     while (1)
     {
-        sent_data_update();
+        sent_vision_data_update();
+        sent_nav_data_update();
+
         osDelay(5);
+
     }
 }
 
 
 //·¢ËÍ
-void sent_data_update()
+void sent_vision_data_update()
 {
 
 
@@ -48,3 +58,31 @@ void sent_data_update()
 
 }
 
+void sent_nav_data_update()
+{
+    navtx_packet.header = 0xDA;//°üÍ· 0xDA
+    if (rcData.rc.ch[4] < -300 )
+    {
+        navtx_packet.robot_HP = 22;//»úÆ÷ÈËÑªÁ¿
+    }
+    else
+    {
+        navtx_packet.robot_HP = 100;//»úÆ÷ÈËÑªÁ¿
+
+    }
+
+    if (rcData.rc.ch[4] > 300 )
+    {
+        navtx_packet.match_state = NO_MATCH;//·Ç±ÈÈü×´Ì¬
+    }
+    else
+    {
+        navtx_packet.match_state = MATCH;//±ÈÈü×´Ì¬
+    }
+    navtx_packet.editor = 0xDB;//°üÎ² 0xDB
+
+
+    memcpy(navtx_buffer, &navtx_packet, sizeof(navtx_packet)); //¿½±´µ½»º³åÇø
+    HAL_UART_Transmit_DMA(&huart10, navtx_buffer, sizeof(navtx_packet));
+
+}

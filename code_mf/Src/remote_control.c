@@ -159,6 +159,28 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         }
     }
 
+    else if (huart->Instance == USART10)
+    {
+        if (Size == sizeof(struct navrx))
+        {
+            if (navrx_buffer[0] == 0xCA &&
+                navrx_buffer[Size - 1] == 0xCB)
+            {
+                memcpy(&navrx_packet,navrx_buffer, sizeof(struct navrx));
+                HAL_UARTEx_ReceiveToIdle_DMA(&huart10, navrx_buffer, sizeof(navrx_buffer));
+            }
+            else
+            {
+                HAL_UART_ErrorCallback(huart);
+            }
+
+        }
+        else
+        {
+            HAL_UART_ErrorCallback(huart);
+        }
+    }
+
 
 }
 

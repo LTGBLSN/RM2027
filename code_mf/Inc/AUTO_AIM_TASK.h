@@ -14,6 +14,10 @@
 #define RED 0x00
 #define BLUE 0x01
 
+#define NO_MATCH 0
+#define MATCH 1
+
+
 
 
 // 定义状态机状态
@@ -49,13 +53,44 @@ struct SentPacket
 } __attribute__((packed));
 #pragma pack()
 
+
+#pragma pack(1)
+struct navrx
+{
+    uint8_t header ;//1 包头 0xCA
+    float vx; //4 世界坐标系下云台当前的 vx
+    float vy; //4 世界坐标系下云台当前的 vy
+    float yaw_speed; //4 世界坐标系下云台当前的 yaw 角速度
+    uint8_t editor ;//1 包尾 0xCB
+} __attribute__((packed));
+#pragma pack()
+
+
+#pragma pack(1)
+struct navtx
+{
+    uint8_t header ;//1 包头 0xDA
+    uint8_t match_state ;//比赛状态
+    int16_t robot_HP ;//机器人血量
+    uint8_t editor ;//1 包尾 0xDB
+} __attribute__((packed));
+#pragma pack()
+
+
 extern struct ReceivePacket up_2_down_auto_aim_rx_packet;//上位机发过来的
 extern uint8_t up_2_down_auto_aim_rx_buffer[sizeof(struct ReceivePacket) * 2];//上位机接收缓冲区
 extern struct SentPacket down_2_up_auto_aim_tx_packet;//下位机要发出去的
 extern uint8_t down_2_up_tx_buffer[sizeof(struct SentPacket)];//下位机发送缓冲区
 
+extern struct navrx navrx_packet;
+extern uint8_t navrx_buffer[sizeof(struct navrx) *2];//上位机接收缓冲区
+extern struct navtx navtx_packet;
+extern uint8_t navtx_buffer[sizeof(struct navtx)];//下位机发送缓冲区
 
-void sent_data_update();
+
+void sent_vision_data_update();
+void sent_nav_data_update();
+
 
 
 #endif //DM_H723_LIB_AUTO_AIM_TASK_H
