@@ -38,8 +38,7 @@ CMakeFiles/dm_h723_lib.elf.dir/code_mf/Src/CHASSIS_TASK.c.obj: \
  D:\project\RM2027\code_mf\Inc/CHASSIS_TASK.h \
  D:\project\RM2027\code_mf\Inc/pid.h \
  D:\project\RM2027\code_mf\Inc/struct_typedef.h \
- D:\project\RM2027\code_mf\Inc/pid.h \
- D:\project\RM2027\code_mf\Inc/DJI_motors.h \
+ D:\project\RM2027\code_mf\Inc/AUTO_AIM_TASK.h \
  D:\project\RM2027\Core\Inc/main.h \
  D:\project\RM2027\Drivers\STM32H7xx_HAL_Driver\Inc/stm32h7xx_hal.h \
  D:\project\RM2027\Core\Inc/stm32h7xx_hal_conf.h \
@@ -78,6 +77,8 @@ CMakeFiles/dm_h723_lib.elf.dir/code_mf/Src/CHASSIS_TASK.c.obj: \
  D:\project\RM2027\Drivers\STM32H7xx_HAL_Driver\Inc/stm32h7xx_hal_tim_ex.h \
  D:\project\RM2027\Drivers\STM32H7xx_HAL_Driver\Inc/stm32h7xx_hal_uart.h \
  D:\project\RM2027\Drivers\STM32H7xx_HAL_Driver\Inc/stm32h7xx_hal_uart_ex.h \
+ D:\project\RM2027\code_mf\Inc/pid.h \
+ D:\project\RM2027\code_mf\Inc/DJI_motors.h \
  D:\project\RM2027\code_mf\Inc/GET_RC_TASK.h \
  D:\project\RM2027\code_mf\Inc/dm_motor.h \
  D:\project\RM2027\code_mf\Inc/remote_control.h

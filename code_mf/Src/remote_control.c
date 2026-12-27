@@ -197,6 +197,10 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
     {
         HAL_UARTEx_ReceiveToIdle_DMA(&huart7, up_2_down_auto_aim_rx_buffer, sizeof(up_2_down_auto_aim_rx_buffer));
     }
+    if (huart->Instance == USART10)
+    {
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart10, navrx_buffer, sizeof(navrx_buffer));
+    }
 }
 
 

@@ -48,8 +48,8 @@
 #define CHASSIS_MAX_VX_SPEED 2.0f //底盘最大移动速度，仅作为系数，未映射物理单位
 #define CHASSIS_MAX_VY_SPEED 2.0f //底盘最大移动速度，仅作为系数，未映射物理单位
 
-#define GIMBAL_2CHASSIS_VX_KP 3000.0f //需要换算
-#define GIMBAL_2CHASSIS_VY_KP 3000.0f //需要换算
+#define GIMBAL_2CHASSIS_VX_KP 1688.0931f
+#define GIMBAL_2CHASSIS_VY_KP 1688.0931f
 
 // 功率限制值 (根据比赛规则调整，如 40, 60, 80, 100)
 #define CHASSIS_POWER_LIMIT_SET 70.0f
@@ -72,6 +72,11 @@ extern pid_type_def chassis_3508_ID4_speed_pid;
 extern pid_type_def chassis_follow_gimbal_pid;
 
 void gimbal_speed_get();
+
+void auto_control();
+
+void human_control();
+
 
 void gimbal_to_chassis_speed_compute();
 

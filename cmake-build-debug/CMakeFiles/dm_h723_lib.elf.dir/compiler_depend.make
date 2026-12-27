@@ -2680,6 +2680,7 @@ CMakeFiles/dm_h723_lib.elf.dir/code_mf/Src/CHASSIS_TASK.c.obj: D:/project/RM2027
   D:/project/RM2027/Middlewares/Third_Party/FreeRTOS/Source/include/task.h \
   D:/project/RM2027/Middlewares/Third_Party/FreeRTOS/Source/include/timers.h \
   D:/project/RM2027/Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/portmacro.h \
+  D:/project/RM2027/code_mf/Inc/AUTO_AIM_TASK.h \
   D:/project/RM2027/code_mf/Inc/CHASSIS_TASK.h \
   D:/project/RM2027/code_mf/Inc/DJI_motors.h \
   D:/project/RM2027/code_mf/Inc/GET_RC_TASK.h \

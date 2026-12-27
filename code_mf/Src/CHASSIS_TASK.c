@@ -3,6 +3,8 @@
 //
 #include "cmsis_os.h"
 #include "CHASSIS_TASK.h"
+
+#include "AUTO_AIM_TASK.h"
 #include "pid.h"
 #include "DJI_motors.h"
 #include "GET_RC_TASK.h"
@@ -52,7 +54,26 @@ void CHASSIS_TASK()
 
 void gimbal_speed_get()
 {
-    //此处写键盘控制
+    if (NAV_STATE == 1)
+    {
+        auto_control();
+
+    }
+    else
+    {
+        human_control();
+    }
+
+
+
+
+
+
+}
+
+void human_control()
+{
+    //此处写键盘遥控控制
 
     if (rcData.rc.ch[0] == 0 && rcData.rc.ch[1] == 0)
     {
@@ -89,10 +110,15 @@ void gimbal_speed_get()
         gimbal_vx = ( (float)rcData.rc.ch[1]/660.0f) * CHASSIS_MAX_VX_SPEED;
         gimbal_vy = ( (float)rcData.rc.ch[0]/660.0f) * CHASSIS_MAX_VY_SPEED;
     }
+}
 
 
+void auto_control()
+{
+    //此处写自动控制
 
-
+    gimbal_vx = navrx_packet.vx;
+    gimbal_vy = navrx_packet.vy;
 
 }
 
