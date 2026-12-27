@@ -29,6 +29,14 @@ void AUTO_AIM_TASK()
 {
     while (1)
     {
+        if (rcData.rc.s[1] == 1)
+        {
+            NAV_STATE = 1;
+        }
+        else
+        {
+            NAV_STATE = 0;
+        }
         sent_vision_data_update();
         sent_nav_data_update();
 

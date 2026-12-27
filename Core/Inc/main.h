@@ -91,6 +91,8 @@ extern uint8_t pitch_6020_state ;
 
 extern int16_t COMPUTE_YAW_ECD_ERROR ;
 
+extern uint8_t NAV_STATE ;
+
 
 
 /* USER CODE END EC */

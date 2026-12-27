@@ -16,8 +16,8 @@ void DEBUG_UART_TASK()
 {
     while (1)
     {
-        usart1_printf("%d,%d,%f \r\n",
-            SHOOT_2006_ID3_GIVEN_CURRENT,rcData.rc.ch[4],SHOOT_2006_ID3_GIVEN_SPEED);
+        usart1_printf("%f,%f,%f \r\n",
+            navrx_packet.vx,navrx_packet.vy,navrx_packet.yaw_speed);
 
 
 

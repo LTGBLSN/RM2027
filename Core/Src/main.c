@@ -105,6 +105,8 @@ uint8_t pitch_6020_state = GM6020_DIE;
 
 int16_t COMPUTE_YAW_ECD_ERROR ;
 
+uint8_t NAV_STATE = 0;
+
 
 
 

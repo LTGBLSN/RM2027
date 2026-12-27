@@ -92,7 +92,7 @@ void motor_gimbal_angle_compute()
 
     }
 
-    if (rcData.rc.s[0] == 2)
+    if (rcData.rc.s[0] == 2 | NAV_STATE == 1)
     {
         YAW_6020_ID1_GIVEN_ANGLE = imu_data_from_board_BMI088_mahony.yaw_degree_angle;
         PITCH_6020_ID3_GIVEN_ANGLE = PITCH_ANGLE_MIN;
@@ -210,7 +210,15 @@ void pid_preprocess()
 
 void motor_gimbal_pid_compute()
 {
-    YAW_6020_ID1_GIVEN_SPEED = yaw_angle_pid_loop(YAW_6020_ID1_GIVEN_ANGLE);
+    if (NAV_STATE == 0)
+    {
+        YAW_6020_ID1_GIVEN_SPEED = yaw_angle_pid_loop(YAW_6020_ID1_GIVEN_ANGLE);
+    }
+    else
+    {
+        YAW_6020_ID1_GIVEN_SPEED = navrx_packet.yaw_speed ;
+    }
+
     YAW_6020_ID1_GIVEN_CURRENT = (int16_t) yaw_speed_pid_loop(YAW_6020_ID1_GIVEN_SPEED); //速度环
 
     PITCH_6020_ID2_GIVEN_SPEED = pitch_angle_from_bmi088_pid_loop(PITCH_6020_ID3_GIVEN_ANGLE); //角度环

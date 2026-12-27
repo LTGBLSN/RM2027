@@ -43,13 +43,13 @@ void CAN_SENT_TASK()
             CAN_CHANNEL_1);
 
 
-        FDCAN_DJI_motors(
-            FRICTION_WHEEL_3510_ID1_GIVEN_CURRENT,
-            FRICTION_WHEEL_3510_ID2_GIVEN_CURRENT,
-            SHOOT_2006_ID3_GIVEN_CURRENT,
-            0,
-            0x200,
-            CAN_CHANNEL_2);
+        // FDCAN_DJI_motors(
+        //     FRICTION_WHEEL_3510_ID1_GIVEN_CURRENT,
+        //     FRICTION_WHEEL_3510_ID2_GIVEN_CURRENT,
+        //     SHOOT_2006_ID3_GIVEN_CURRENT,
+        //     0,
+        //     0x200,
+        //     CAN_CHANNEL_2);
 
 
         FDCAN_DJI_motors(
