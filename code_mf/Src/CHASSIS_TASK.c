@@ -118,7 +118,7 @@ void auto_control()
     //此处写自动控制
 
     gimbal_vx = navrx_packet.vx;
-    gimbal_vy = navrx_packet.vy;
+    gimbal_vy = -navrx_packet.vy;//哎我去忘记验证正方向了
 
 }
 
